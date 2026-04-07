@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewBag.Title ?? "Shop Online") – SV22T1020613</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        /* ── Root ── */
+        :root {
+            --brand: #f97316;
+            --brand-d: #ea580c;
+            --accent: #3b82f6;
+            --dark: #0f172a;
+            --surface: #ffffff;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --muted: #64748b;
+            --font: 'Sora', sans-serif;
+            --font-b: 'DM Sans', sans-serif;
+            --radius: 14px;
+            --shadow: 0 4px 24px rgba(0,0,0,.08);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,.13);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-b);
+            color: var(--dark);
+            background: var(--bg);
+            min-height: 100vh;
+        }
+
+        /* ── Navbar ── */
+        .shop-nav {
+            background: var(--dark);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            backdrop-filter: blur(12px);
+        }
+
+            .shop-nav .container-xl {
+                height: 64px;
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+
+        /* ── Home button (ngoài cùng bên trái) ── */
+        .nav-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255,255,255,.7);
+            text-decoration: none;
+            font-size: .84rem;
+            font-weight: 600;
+            font-family: var(--font-b);
+            padding: 6px 12px 6px 0;
+            border-right: 1px solid rgba(255,255,255,.12);
+            margin-right: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: color .15s;
+        }
+
+            .nav-home-btn:hover {
+                color: #fff;
+            }
+
+            .nav-home-btn i {
+                font-size: 1rem;
+            }
+
+        .nav-brand {
+            font-family: var(--font);
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+            .nav-brand i {
+                color: var(--brand);
+                font-size: 1.2rem;
+            }
+
+            .nav-brand:hover {
+                color: #fff;
+            }
+
+        /* Search */
+        .nav-search {
+            flex: 1;
+            max-width: 420px;
+            position: relative;
+        }
+
+            .nav-search input {
+                width: 100%;
+                padding: 9px 44px 9px 18px;
+                background: rgba(255,255,255,.08);
+                border: 1.5px solid rgba(255,255,255,.14);
+                border-radius: 999px;
+                color: #fff;
+                font-size: .87rem;
+                font-family: var(--font-b);
+                outline: none;
+                transition: all .2s;
+            }
+
+                .nav-search input::placeholder {
+                    color: rgba(255,255,255,.4);
+                }
+
+                .nav-search input:focus {
+                    background: rgba(255,255,255,.13);
+                    border-color: var(--brand);
+                    box-shadow: 0 0 0 3px rgba(249,115,22,.18);
+                }
+
+        .nav-search-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255,255,255,.5);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0;
+            transition: color .15s;
+        }
+
+            .nav-search-btn:hover {
+                color: var(--brand);
+            }
+
+        /* Search suggestions */
+        .search-suggestions {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+        }
+
+        .sug-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            text-decoration: none;
+            color: #e2e8f0;
+            transition: background .15s;
+        }
+
+            .sug-item:hover {
+                background: rgba(255,255,255,.06);
+                color: #fff;
+            }
+
+            .sug-item img {
+                width: 38px;
+                height: 38px;
+                object-fit: cover;
+                border-radius: 8px;
+                flex-shrink: 0;
+                background: #334155;
+            }
+
+        .sug-name {
+            font-size: .84rem;
+            font-weight: 600;
+        }
+
+        .sug-price {
+            font-size: .76rem;
+            color: var(--brand);
+        }
+
+        /* Nav links */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .nav-link-item {
+            color: rgba(255,255,255,.7);
+            text-decoration: none;
+            font-size: .84rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all .15s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .nav-link-item:hover {
+                color: #fff;
+                background: rgba(255,255,255,.07);
+            }
+
+            .nav-link-item.active {
+                color: var(--brand);
+            }
+
+        /* Cart btn */
+        .nav-cart {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,.08);
+            border: 1.5px solid rgba(255,255,255,.14);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all .15s;
+        }
+
+            .nav-cart:hover {
+                background: var(--brand);
+                border-color: var(--brand);
+                color: #fff;
+            }
+
+        .cart-badge-pill {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ef4444;
+            color: #fff;
+            font-family: var(--font);
+            font-size: .65rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            border: 2px solid var(--dark);
+        }
+
+        /* User dropdown */
+        .nav-user-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,.08);
+            border: 1.5px solid rgba(255,255,255,.14);
+            border-radius: 10px;
+            padding: 6px 12px;
+            color: #fff;
+            font-size: .83rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .15s;
+            text-decoration: none;
+        }
+
+            .nav-user-btn:hover {
+                background: rgba(255,255,255,.14);
+                color: #fff;
+            }
+
+        .nav-user-avatar {
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-d));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .dropdown-menu {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 14px;
+            padding: 8px;
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+        }
+
+        .dropdown-item {
+            color: rgba(255,255,255,.8);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: .84rem;
+            font-weight: 500;
+            transition: all .15s;
+        }
+
+            .dropdown-item:hover {
+                background: rgba(255,255,255,.07);
+                color: #fff;
+            }
+
+            .dropdown-item.text-danger:hover {
+                background: rgba(239,68,68,.12);
+                color: #f87171;
+            }
+
+        .dropdown-divider {
+            border-color: rgba(255,255,255,.08);
+            margin: 6px 0;
+        }
+
+        .dropdown-header-info {
+            padding: 8px 12px 10px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            margin-bottom: 6px;
+        }
+
+        .dropdown-email {
+            font-size: .75rem;
+            color: rgba(255,255,255,.4);
+        }
+
+        .dropdown-name {
+            font-size: .87rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Auth btns */
+        .btn-nav-login {
+            background: rgba(255,255,255,.1);
+            border: 1.5px solid rgba(255,255,255,.2);
+            color: #fff;
+            border-radius: 10px;
+            font-size: .82rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            text-decoration: none;
+            transition: all .15s;
+        }
+
+            .btn-nav-login:hover {
+                background: rgba(255,255,255,.18);
+                color: #fff;
+            }
+
+        .btn-nav-register {
+            background: linear-gradient(135deg, var(--brand), var(--brand-d));
+            border: none;
+            color: #fff;
+            border-radius: 10px;
+            font-size: .82rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            text-decoration: none;
+            transition: all .15s;
+            box-shadow: 0 2px 10px rgba(249,115,22,.35);
+        }
+
+            .btn-nav-register:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 16px rgba(249,115,22,.45);
+                color: #fff;
+            }
+
+        /* ── Alert banners ── */
+        .top-alert {
+            margin: 12px 16px 0;
+            border-radius: 10px;
+            font-size: .88rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: none;
+        }
+
+            .top-alert.success {
+                background: #f0fdf4;
+                color: #15803d;
+            }
+
+            .top-alert.warning {
+                background: #fffbeb;
+                color: #92400e;
+            }
+
+        /* ── Main ── */
+        .shop-main {
+            padding: 28px 0 60px;
+        }
+
+        /* ── Footer ── */
+        .shop-footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(255,255,255,.06);
+        }
+
+        .footer-brand {
+            font-family: var(--font);
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+            .footer-brand i {
+                color: var(--brand);
+            }
+
+        .footer-desc {
+            color: rgba(255,255,255,.45);
+            font-size: .84rem;
+            line-height: 1.7;
+        }
+
+        .footer-heading {
+            font-size: .73rem;
+            font-weight: 700;
+            color: rgba(255,255,255,.4);
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-bottom: 14px;
+        }
+
+        .footer-link {
+            display: block;
+            color: rgba(255,255,255,.55);
+            text-decoration: none;
+            font-size: .85rem;
+            margin-bottom: 8px;
+            transition: color .15s;
+        }
+
+            .footer-link:hover {
+                color: var(--brand);
+            }
+
+        .footer-contact {
+            color: rgba(255,255,255,.55);
+            font-size: .85rem;
+            margin-bottom: 8px;
+        }
+
+            .footer-contact i {
+                color: var(--brand);
+                margin-right: 8px;
+                width: 14px;
+            }
+
+        .footer-copy {
+            border-top: 1px solid rgba(255,255,255,.07);
+            padding: 16px 0;
+            text-align: center;
+            color: rgba(255,255,255,.25);
+            font-size: .78rem;
+        }
+
+        /* ── Global helpers ── */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .label-bar {
+            width: 4px;
+            height: 22px;
+            background: linear-gradient(180deg, var(--brand), var(--brand-d));
+            border-radius: 4px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* Toast notification */
+        #g-toast-box {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .g-toast {
+            background: var(--dark);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: .84rem;
+            font-weight: 600;
+            border-left: 4px solid var(--brand);
+            box-shadow: 0 6px 24px rgba(0,0,0,.22);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: gToastIn .25s ease;
+        }
+
+        @@keyframes gToastIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .g-toast.out {
+            animation: gToastOut .25s ease forwards;
+        }
+
+        @@keyframes gToastOut {
+            to {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+        }
+
+        /* Hamburger */
+        .nav-toggler {
+            background: rgba(255,255,255,.08);
+            border: 1.5px solid rgba(255,255,255,.15);
+            border-radius: 8px;
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* Mobile nav */
+        .nav-collapse {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+        }
+
+        @@media (max-width: 768px) {
+            .nav-toggler {
+                display: flex;
+            }
+
+            .nav-collapse {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                border-bottom: 1px solid rgba(255,255,255,.08);
+                padding: 16px;
+                flex-direction: column;
+                gap: 10px;
+                z-index: 1029;
+            }
+
+                .nav-collapse.open {
+                    display: flex;
+                }
+
+            .nav-search {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .nav-home-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ NAVBAR ═══════════════════════════════════════ -->
+    <nav class="shop-nav">
+        <div class="container-xl" style="position:relative">
+
+            <!-- Nút Home ngoài cùng bên trái -->
+            <a class="nav-home-btn" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house-door"></i> Trang chủ
+            </a>
+
+            <a class="nav-brand" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-bag-heart-fill"></i> SHOP ONLINE
+            </a>
+
+            <button class="nav-toggler" id="navToggler">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="nav-collapse" id="navCollapse">
+                <!-- Search -->
+                <div class="nav-search">
+                    <form asp-controller="Product" asp-action="Index" method="get" autocomplete="off">
+                        <input type="search" name="searchValue" id="searchInput"
+                               placeholder="Tìm sản phẩm..."
+                               value="@ViewBag.SearchValue"
+                               autocomplete="off" />
+                        <button class="nav-search-btn" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                    <div id="searchSuggestions" class="search-suggestions" style="display:none"></div>
+                </div>
+
+                <!-- Links -->
+                <div class="nav-links">
+                    <a class="nav-link-item" asp-controller="Product" asp-action="Index">
+                        <i class="bi bi-grid"></i> Sản phẩm
+                    </a>
+
+                    <!-- Cart -->
+                    <a class="nav-cart" asp-controller="Cart" asp-action="Index">
+                        <i class="bi bi-cart3"></i>
+                        @{
+                            int cartCount = ViewBag.CartCount is int cc ? cc : 0;
+                        }
+                        <span class="cart-badge-pill @(cartCount == 0 ? "d-none" : "")" id="cart-badge">
+                            @(cartCount > 0 ? cartCount.ToString() : "0")
+                        </span>
+                    </a>
+
+                    <!-- Auth -->
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        var ud = User.GetCustomerData();
+                        string initials = ud?.DisplayName?.Length > 0 ? ud.DisplayName[0].ToString().ToUpper() : "U";
+                        <div class="dropdown">
+                            <a class="nav-user-btn dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <span class="nav-user-avatar">@initials</span>
+                                <span class="d-none d-md-inline">@ud?.DisplayName</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <div class="dropdown-header-info">
+                                        <div class="dropdown-email">Đăng nhập với</div>
+                                        <div class="dropdown-name">@ud?.Email</div>
+                                    </div>
+                                </li>
+                                <li><a class="dropdown-item" asp-controller="Profile" asp-action="Index"><i class="bi bi-person me-2"></i>Thông tin cá nhân</a></li>
+                                <li><a class="dropdown-item" asp-controller="Profile" asp-action="ChangePassword"><i class="bi bi-key me-2"></i>Đổi mật khẩu</a></li>
+                                <li><a class="dropdown-item" asp-controller="Order" asp-action="History"><i class="bi bi-clock-history me-2"></i>Lịch sử đơn hàng</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="btn-nav-login" asp-controller="Account" asp-action="Login">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập
+                        </a>
+                        <a class="btn-nav-register" asp-controller="Account" asp-action="Register">
+                            <i class="bi bi-person-plus me-1"></i>Đăng ký
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ ALERTS ═══════════════════════════════════════ -->
+    @if (TempData["SuccessMessage"] != null || ViewBag.SuccessMessage != null)
+    {
+        <div class="top-alert success alert alert-dismissible fade show mx-3 mt-3">
+            <i class="bi bi-check-circle-fill"></i>
+            @(TempData["SuccessMessage"] ?? ViewBag.SuccessMessage)
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(.5)"></button>
+        </div>
+    }
+    @if (TempData["WarningMessage"] != null)
+    {
+        <div class="top-alert warning alert alert-dismissible fade show mx-3 mt-3">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            @TempData["WarningMessage"]
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(.5)"></button>
+        </div>
+    }
+
+    <!-- ═══ MAIN ═══════════════════════════════════════════ -->
+    <main class="shop-main">
+        <div class="container-xl">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- ═══ FOOTER ════════════════════════════════════════ -->
+    <footer class="shop-footer">
+        <div class="container-xl">
+            <div class="row py-5 g-4">
+                <div class="col-md-4">
+                    <div class="footer-brand"><i class="bi bi-bag-heart-fill"></i>SHOP ONLINE</div>
+                    <p class="footer-desc">Mua sắm tiện lợi, giao hàng nhanh chóng toàn quốc. Cam kết chất lượng, giá cả cạnh tranh.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-heading">Liên kết nhanh</div>
+                    <a href="/" class="footer-link"><i class="bi bi-chevron-right me-1" style="color:var(--brand)"></i>Trang chủ</a>
+                    <a asp-controller="Product" asp-action="Index" class="footer-link"><i class="bi bi-chevron-right me-1" style="color:var(--brand)"></i>Sản phẩm</a>
+                    <a asp-controller="Order" asp-action="History" class="footer-link"><i class="bi bi-chevron-right me-1" style="color:var(--brand)"></i>Đơn hàng của tôi</a>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-heading">Hỗ trợ</div>
+                    <p class="footer-contact"><i class="bi bi-telephone"></i>1800 123 456 (Miễn phí)</p>
+                    <p class="footer-contact"><i class="bi bi-envelope"></i>support@shop.vn</p>
+                    <p class="footer-contact"><i class="bi bi-clock"></i>8:00 – 22:00 mỗi ngày</p>
+                </div>
+            </div>
+            <div class="footer-copy">© 2026 SV22T1020613 – ASP.NET Core MVC Shop. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="g-toast-box"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        /* ── Cart Badge ── */
+        function updateCartBadge(count) {
+            const b = document.getElementById('cart-badge');
+            if (!b) return;
+            b.textContent = count;
+            count > 0 ? b.classList.remove('d-none') : b.classList.add('d-none');
+        }
+
+        /* ── Global Toast ── */
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('g-toast-box');
+            const el  = document.createElement('div');
+            el.className = 'g-toast';
+            el.style.borderLeftColor = type === 'error' ? '#ef4444' : 'var(--brand)';
+            el.innerHTML = `<i class="bi bi-${type==='error'?'x-circle':'check-circle'}-fill"></i> ${msg}`;
+            box.appendChild(el);
+            setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260); }, 2200);
+        }
+
+        /* ── Mobile nav toggle ── */
+        document.getElementById('navToggler')?.addEventListener('click', function() {
+            document.getElementById('navCollapse').classList.toggle('open');
+        });
+
+        /* ── Search Suggestions ── */
+        const si = document.getElementById('searchInput');
+        const sg = document.getElementById('searchSuggestions');
+        let dt;
+        if (si) {
+            si.addEventListener('input', function() {
+                clearTimeout(dt);
+                const q = this.value.trim();
+                if (q.length < 2) { sg.style.display='none'; return; }
+                dt = setTimeout(() => {
+                    fetch(`/Product/Suggest?q=${encodeURIComponent(q)}`)
+                        .then(r => r.json())
+                        .then(data => {
+                            if (!data?.length) { sg.style.display='none'; return; }
+                            sg.innerHTML = data.map(p => `
+                                <a class="sug-item" href="/Product/Detail/${p.productID}">
+                                    <img src="${p.photo?'/images/products/'+p.photo:'/images/products/nophoto.png'}" onerror="this.onerror=null;this.src='/images/products/nophoto.png';" />
+                                    <div>
+                                        <div class="sug-name">${p.productName}</div>
+                                        <div class="sug-price">${p.price?p.price.toLocaleString('vi-VN')+'₫':''}</div>
+                                    </div>
+                                </a>`).join('');
+                            sg.style.display = 'block';
+                        }).catch(() => sg.style.display='none');
+                }, 280);
+            });
+            document.addEventListener('click', e => { if (!e.target.closest('.nav-search')) sg.style.display='none'; });
+            si.addEventListener('keydown', e => { if (e.key==='Escape') sg.style.display='none'; });
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

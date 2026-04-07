@@ -1,0 +1,126 @@
+﻿@using System.Text.Json
+@using SV22T1020613.Models.Sales
+@model RevenueReportInfo
+
+@{
+    bool isMonthMode = Model.Mode == "month";
+    string pageTitle = isMonthMode ? "Doanh thu theo tháng" : "Doanh thu theo ngày";
+}
+
+<div class="card card-primary card-outline">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">
+            <i class="bi bi-graph-up-arrow me-1"></i> @pageTitle
+        </h5>
+        <div>
+            <a class="btn btn-sm @(isMonthMode ? "btn-outline-primary" : "btn-primary")" href="@Url.Action("Revenue", "Home", new { mode = "day", fromDate = Model.FromDate.ToString("yyyy-MM-dd"), toDate = Model.ToDate.ToString("yyyy-MM-dd") })">Theo ngày</a>
+            <a class="btn btn-sm @(isMonthMode ? "btn-primary" : "btn-outline-primary")" href="@Url.Action("Revenue", "Home", new { mode = "month", fromDate = Model.FromDate.ToString("yyyy-MM-dd"), toDate = Model.ToDate.ToString("yyyy-MM-dd") })">Theo tháng</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <form method="get" asp-action="Revenue" asp-controller="Home" class="row g-2 mb-3">
+            <input type="hidden" name="mode" value="@Model.Mode" />
+            <div class="col-md-3">
+                <label class="form-label">Từ ngày</label>
+                <input type="date" class="form-control" name="fromDate" value="@Model.FromDate.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Đến ngày</label>
+                <input type="date" class="form-control" name="toDate" value="@Model.ToDate.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Xem thống kê</button>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <a class="btn btn-outline-secondary w-100" href="@Url.Action("Index", "Home")">Quay lại trang chủ</a>
+            </div>
+        </form>
+
+        <div class="alert alert-info py-2 mb-3">
+            Tổng doanh thu kỳ đang xem: <strong>@Model.TotalRevenue.ToString("N0") đ</strong>
+        </div>
+
+        <div style="height:320px">
+            <canvas id="revenueDetailChart"></canvas>
+        </div>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-bordered table-striped align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 180px">Mốc thời gian</th>
+                        <th class="text-end" style="width: 180px">Số đơn</th>
+                        <th class="text-end">Doanh thu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Items.Any())
+                    {
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.Label</td>
+                                <td class="text-end">@item.OrderCount</td>
+                                <td class="text-end">@item.Revenue.ToString("N0") đ</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">Không có dữ liệu trong khoảng thời gian đã chọn</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = @Html.Raw(JsonSerializer.Serialize(Model.Items.Select(x => x.Label)));
+        const revenueData = @Html.Raw(JsonSerializer.Serialize(Model.Items.Select(x => x.Revenue)));
+
+        const ctx = document.getElementById('revenueDetailChart');
+        new Chart(ctx, {
+            type: '@(isMonthMode ? "bar" : "line")',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Doanh thu (đồng)',
+                    data: revenueData,
+                    borderColor: 'rgba(13,110,253,1)',
+                    backgroundColor: 'rgba(13,110,253,0.35)',
+                    fill: @(isMonthMode ? "true" : "false"),
+                    tension: 0.25,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return Number(context.raw).toLocaleString('vi-VN') + ' đ';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return Number(value).toLocaleString('vi-VN') + ' đ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewBag.Title ?? "Tài kho?n") – Shop Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        /* ???????????????????????????????????????????
+                   TOKENS
+                ??????????????????????????????????????????? */
+        :root {
+            --ink: #0d0d0d;
+            --ink-soft: #3a3a3a;
+            --ink-muted: #909090;
+            --gold: #b89d6a;
+            --gold-light: #d4bc8e;
+            --gold-glow: rgba(184,157,106,0.18);
+            --gold-focus: rgba(184,157,106,0.12);
+            --cream: #f9f6f1;
+            --surface: rgba(255,255,255,0.93);
+            --border: rgba(184,157,106,0.20);
+            --danger: #c0392b;
+            --danger-bg: rgba(192,57,43,0.07);
+            --danger-bdr: rgba(192,57,43,0.18);
+            --success: #1a7a4a;
+            --success-bg: rgba(26,122,74,0.07);
+            --success-bdr: rgba(26,122,74,0.18);
+            --info: #1a5fa8;
+            --info-bg: rgba(26,95,168,0.07);
+            --info-bdr: rgba(26,95,168,0.18);
+            --shadow: 0 32px 80px rgba(0,0,0,0.11);
+        }
+
+        /* ???????????????????????????????????????????
+                   RESET & BASE
+                ??????????????????????????????????????????? */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: var(--ink);
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+            /* ???????????????????????????????????????????
+                   BACKGROUND ATMOSPHERE
+                ??????????????????????????????????????????? */
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+                background: radial-gradient(ellipse 70% 55% at 8% 5%, rgba(184,157,106,0.13) 0%, transparent 65%), radial-gradient(ellipse 55% 70% at 95% 92%, rgba(184,157,106,0.10) 0%, transparent 65%), radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255,255,255,0.55) 0%, transparent 100%);
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+                background-image: repeating-linear-gradient( 90deg, transparent 0px, transparent 79px, rgba(184,157,106,0.045) 79px, rgba(184,157,106,0.045) 80px );
+            }
+
+        .lx-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orb-drift 15s ease-in-out infinite alternate;
+        }
+
+        .lx-orb-1 {
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(184,157,106,0.13) 0%, transparent 70%);
+            top: -160px;
+            left: -120px;
+            animation-duration: 16s;
+        }
+
+        .lx-orb-2 {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(184,157,106,0.09) 0%, transparent 70%);
+            bottom: -110px;
+            right: -90px;
+            animation-duration: 20s;
+            animation-delay: -7s;
+        }
+        @@keyframes orb-drift {
+            from
+
+        {
+            transform: translate(0,0) scale(1);
+        }
+
+        to {
+            transform: translate(28px,18px) scale(1.06);
+        }
+
+        }
+
+        /* ???????????????????????????????????????????
+                   WRAPPER & CARD
+                ??????????????????????????????????????????? */
+        .lx-wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 450px;
+            animation: card-rise 0.65s cubic-bezier(0.22,1,0.36,1) both;
+        }
+
+            .lx-wrap.wide {
+                max-width: 480px;
+            }
+
+        @@keyframes card-rise {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(26px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .lx-card {
+            background: var(--surface);
+            backdrop-filter: blur(28px) saturate(1.5);
+            -webkit-backdrop-filter: blur(28px) saturate(1.5);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 48px 44px 44px;
+            box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.95);
+            position: relative;
+            overflow: hidden;
+        }
+            /* gold accent line top */
+            .lx-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, transparent 0%, var(--gold-light) 25%, var(--gold) 50%, var(--gold-light) 75%, transparent 100%);
+                border-radius: 22px 22px 0 0;
+            }
+
+        /* ???????????????????????????????????????????
+                   BRAND / LOGO (inside card, top of each view)
+                ??????????????????????????????????????????? */
+        .lx-brand {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .lx-brand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(140deg, var(--gold-light), var(--gold));
+            border-radius: 15px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 22px rgba(184,157,106,0.38);
+        }
+
+            .lx-brand-icon svg {
+                width: 27px;
+                height: 27px;
+                fill: none;
+                stroke: #fff;
+                stroke-width: 1.75;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+        .lx-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            color: var(--ink);
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .lx-subtitle {
+            font-size: 13.5px;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        /* ???????????????????????????????????????????
+                   ALERTS
+                ??????????????????????????????????????????? */
+        .lx-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 11px 14px;
+            border-radius: 11px;
+            font-size: 13.5px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            animation: alert-in 0.28s ease both;
+        }
+        @@keyframes alert-in {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .lx-alert i {
+            margin-top: 2px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .lx-alert ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .lx-alert.danger {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-bdr);
+            color: var(--danger);
+        }
+
+        .lx-alert.success {
+            background: var(--success-bg);
+            border: 1px solid var(--success-bdr);
+            color: var(--success);
+        }
+
+        .lx-alert.info {
+            background: var(--info-bg);
+            border: 1px solid var(--info-bdr);
+            color: var(--info);
+        }
+
+        /* ???????????????????????????????????????????
+                   STEP BAR (ForgotPassword)
+                ??????????????????????????????????????????? */
+        .lx-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 0;
+        }
+
+        .lx-step-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 500;
+            z-index: 1;
+            border: 1.5px solid rgba(184,157,106,0.25);
+            background: var(--cream);
+            color: var(--ink-muted);
+            transition: all 0.3s;
+        }
+
+            .lx-step-dot.active {
+                background: linear-gradient(135deg, var(--gold-light), var(--gold));
+                border-color: var(--gold);
+                color: #fff;
+                box-shadow: 0 3px 14px rgba(184,157,106,0.42);
+            }
+
+            .lx-step-dot.done {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: #fff;
+            }
+
+        .lx-step-line {
+            width: 52px;
+            height: 1.5px;
+            background: rgba(184,157,106,0.18);
+            transition: background 0.3s;
+        }
+
+            .lx-step-line.done {
+                background: var(--gold);
+            }
+
+        /* ???????????????????????????????????????????
+                   FORM ELEMENTS
+                ??????????????????????????????????????????? */
+        .lx-group {
+            margin-bottom: 16px;
+        }
+
+        .lx-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            margin-bottom: 7px;
+            letter-spacing: 0.15px;
+        }
+
+        .lx-input-wrap {
+            position: relative;
+        }
+
+        /* left icon */
+        .lx-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 15px;
+            pointer-events: none;
+            transition: color 0.2s, opacity 0.2s;
+        }
+
+        .lx-input-wrap:focus-within .lx-icon {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .lx-input {
+            width: 100%;
+            height: 47px;
+            padding: 0 14px 0 42px;
+            background: var(--cream);
+            border: 1.5px solid rgba(184,157,106,0.22);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14.5px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.22s, box-shadow 0.22s, background 0.18s;
+            appearance: none;
+        }
+
+            .lx-input::placeholder {
+                color: #c0b9b0;
+                font-weight: 300;
+            }
+
+            .lx-input:focus {
+                border-color: var(--gold);
+                background: #fff;
+                box-shadow: 0 0 0 4px var(--gold-focus);
+            }
+            /* when eye button present */
+            .lx-input.has-eye {
+                padding-right: 44px;
+            }
+
+            /* OTP centered variant */
+            .lx-input.otp {
+                text-align: center;
+                letter-spacing: 8px;
+                font-family: 'Cormorant Garamond', serif;
+                font-size: 22px;
+                font-weight: 600;
+                padding: 0 16px;
+            }
+
+        /* eye toggle */
+        .lx-eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 5px 6px;
+            cursor: pointer;
+            color: var(--ink-muted);
+            font-size: 15px;
+            border-radius: 7px;
+            line-height: 1;
+            transition: color 0.18s, background 0.18s;
+        }
+
+            .lx-eye:hover {
+                color: var(--gold);
+                background: var(--gold-glow);
+            }
+
+        .lx-field-err {
+            display: block;
+            font-size: 12px;
+            color: var(--danger);
+            margin-top: 5px;
+            padding-left: 2px;
+        }
+
+        /* 2-col grid for password fields */
+        .lx-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 14px;
+        }
+
+        /* ???????????????????????????????????????????
+                   PASSWORD STRENGTH
+                ??????????????????????????????????????????? */
+        .lx-strength {
+            margin-top: 7px;
+        }
+
+        .lx-strength-bar {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .lx-strength-seg {
+            flex: 1;
+            height: 3px;
+            border-radius: 2px;
+            background: rgba(184,157,106,0.15);
+            transition: background 0.3s;
+        }
+
+        .lx-strength-lbl {
+            font-size: 11.5px;
+            color: var(--ink-muted);
+        }
+
+        /* ???????????????????????????????????????????
+                   OTP DISPLAY BOX
+                ??????????????????????????????????????????? */
+        .lx-otp-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(135deg, rgba(184,157,106,0.07), rgba(184,157,106,0.03));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+
+        .lx-otp-lbl {
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin-bottom: 3px;
+        }
+
+        .lx-otp-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 7px;
+            line-height: 1;
+        }
+
+        .lx-otp-ico {
+            font-size: 24px;
+            color: var(--gold);
+            opacity: 0.6;
+        }
+
+        /* ???????????????????????????????????????????
+                   FORGOT LINK ROW
+                ??????????????????????????????????????????? */
+        .lx-forgot-row {
+            text-align: right;
+            margin: -2px 0 22px;
+        }
+
+        .lx-forgot-link {
+            font-size: 13px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 400;
+            transition: opacity 0.18s;
+        }
+
+            .lx-forgot-link:hover {
+                opacity: 0.75;
+            }
+
+        /* ???????????????????????????????????????????
+                   BUTTON
+                ??????????????????????????????????????????? */
+        .lx-btn {
+            width: 100%;
+            height: 49px;
+            margin-top: 6px;
+            background: linear-gradient(135deg, #111 0%, #1e1e1e 100%);
+            color: #fff;
+            border: none;
+            border-radius: 13px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.16s, box-shadow 0.16s;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+        }
+
+            .lx-btn::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, transparent, rgba(184,157,106,0.14));
+                opacity: 0;
+                transition: opacity 0.28s;
+            }
+
+            .lx-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 9px 30px rgba(0,0,0,0.22);
+            }
+
+                .lx-btn:hover::after {
+                    opacity: 1;
+                }
+
+            .lx-btn:active {
+                transform: translateY(0);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+            }
+
+            .lx-btn .shimmer {
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 55%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.11), transparent);
+                transform: skewX(-20deg);
+                animation: shimmer 3.2s ease-in-out infinite;
+            }
+        @@keyframes shimmer {
+            0%
+
+        {
+            left: -100%;
+        }
+
+        60%, 100% {
+            left: 170%;
+        }
+
+        }
+
+        /* ???????????????????????????????????????????
+                   DIVIDER
+                ??????????????????????????????????????????? */
+        .lx-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 26px 0 20px;
+        }
+
+            .lx-divider::before, .lx-divider::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--border), transparent);
+            }
+
+            .lx-divider span {
+                font-size: 11px;
+                color: var(--ink-muted);
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+                white-space: nowrap;
+            }
+
+        /* ???????????????????????????????????????????
+                   BOTTOM LINKS
+                ??????????????????????????????????????????? */
+        .lx-bottom {
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--ink-muted);
+        }
+
+            .lx-bottom a, .lx-link {
+                color: var(--gold);
+                text-decoration: none;
+                font-weight: 500;
+                margin-left: 4px;
+                transition: color 0.18s;
+            }
+
+                .lx-bottom a:hover, .lx-link:hover {
+                    color: var(--ink);
+                }
+
+        .lx-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13.5px;
+            color: var(--ink-muted);
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 9px;
+            transition: color 0.18s, background 0.18s;
+        }
+
+            .lx-back-link:hover {
+                color: var(--gold);
+                background: var(--gold-glow);
+            }
+
+        .lx-sec-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--gold);
+            text-decoration: none;
+            margin-top: 12px;
+            transition: color 0.18s;
+        }
+
+            .lx-sec-link:hover {
+                color: var(--ink);
+            }
+
+        /* ???????????????????????????????????????????
+                   RESPONSIVE
+                ??????????????????????????????????????????? */
+        @@media (max-width: 500px) {
+            .lx-card
+
+        {
+            padding: 36px 22px 30px;
+        }
+
+        .lx-title {
+            font-size: 23px;
+        }
+
+        .lx-row-2 {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        }</style>
+</head>
+<body>
+    <div class="lx-orb lx-orb-1"></div>
+    <div class="lx-orb lx-orb-2"></div>
+
+    @RenderBody()
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // shared toggle — available to all views
+        function togglePwd(inputId, iconId) {
+            const el = document.getElementById(inputId);
+            const ic = document.getElementById(iconId);
+            if (el.type === 'password') { el.type = 'text';     ic.className = 'bi bi-eye-slash'; }
+            else                        { el.type = 'password'; ic.className = 'bi bi-eye'; }
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

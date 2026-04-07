@@ -1,0 +1,79 @@
+FAIL	81	Nokia Lumia 1520 smartphone
+FAIL	82	Nokia Lumia 520 smartphone
+FAIL	83	Nokia Lumia 720 smartphone
+FAIL	161	Samsung Galaxy Tab 2 P3100 tablet
+OK	176	Samsung HT-F5530HK home theater	176.jpg
+FAIL	199	Samsung HT-F6550W blu-ray home theater
+FAIL	222	Sony CFD-S07 CD radio
+FAIL	226	Apple iPhone 4 16GB
+FAIL	228	Sony DSC-H200 camera
+FAIL	237	Fisher Price high chair baby
+FAIL	239	Sony Vaio SVF1521 laptop
+FAIL	245	Sony Xperia L C2105 smartphone
+FAIL	246	Sony Xperia SP C5302 smartphone
+FAIL	260	Apple iPhone 4S 16GB black
+FAIL	271	Apple iPhone 4S 16GB black
+FAIL	282	Apple iPhone 4S 32GB black
+FAIL	283	Similac Go Grow stage 2 milk powder
+FAIL	285	Hi Calcium fresh milk
+FAIL	290	Apple iPhone 4S 64GB black
+FAIL	295	Suzuki Viva 115 motorbike
+FAIL	315	Asus FonePad 7 inch tablet
+FAIL	323	Hyundai HD270 dump truck
+FAIL	325	Cosco Sprinter baby stroller
+FAIL	339	Graco LiteRider stroller
+FAIL	343	Asus Transformer Pad TF300T tablet
+FAIL	351	Hyundai HD72 closed box truck
+FAIL	421	baby stroller red
+FAIL	422	Acer Aspire MC605 desktop computer
+FAIL	444	Samsung BD-F6500 3D blu-ray
+FAIL	448	Delux cooking pot set glass lid
+FAIL	453	Acer Iconia Tab W3 windows tablet
+FAIL	454	baby stroller grey
+FAIL	463	Cavallo stainless steel sink
+FAIL	465	Cavallo double sink PDS620
+FAIL	466	Cavallo double sink PDS621
+FAIL	479	Siem Reap Phnom Penh Cambodia travel
+FAIL	487	baby stroller blue
+FAIL	492	Dell Inspiron 5437 laptop
+FAIL	493	Dell Inspiron 660 desktop
+FAIL	494	Dell Inspiron 7537 laptop
+FAIL	498	Dell Vostro 270 desktop
+FAIL	499	Dell Vostro 270 SFF desktop
+FAIL	504	iPhone 5C 16GB
+FAIL	507	Myanmar travel tourism
+FAIL	508	Ha Long Bay Cat Ba travel
+FAIL	509	Ha Noi Ha Long Ninh Binh travel
+FAIL	510	Ha Noi Ha Long Sapa travel
+FAIL	511	Ha Noi Yen Tu Ha Long travel
+FAIL	512	Nanning Guangzhou Shenzhen travel
+FAIL	517	FC Barcelona away jersey 2013
+FAIL	519	Sony DVP-NS758HP DVD player
+FAIL	524	Electrolux EWF10741 washing machine
+FAIL	543	baby high chair orange
+FAIL	544	Fisher Price baby chair
+FAIL	546	Liverpool FC away jersey 2013
+FAIL	585	Hitachi R-W660 French door refrigerator silver
+FAIL	587	Hitachi R-W660FG9X refrigerator
+FAIL	588	Hitachi R-W660FG9X refrigerator
+FAIL	607	Honda Vision 110cc white scooter
+FAIL	608	Honda Vision 110cc blue scooter
+FAIL	613	polka dot jacket women fashion
+FAIL	625	iPad 4 Retina 32GB
+FAIL	628	iPad 4 Retina 3G 32GB
+FAIL	631	iPad Mini 3G 16GB
+FAIL	632	iPad Mini 3G 32GB
+FAIL	633	iPad Mini 16GB
+FAIL	652	Graco LiteRider Zooland stroller
+FAIL	671	Samsung UA55F6300 55 inch LED TV
+FAIL	672	Samsung UA55F6800 55 inch 3D Smart TV
+FAIL	674	Samsung UA55F7500 55 inch 3D Smart TV
+FAIL	676	Sony KDL-55HX855 55 inch 3D TV
+FAIL	687	Sony home theater speaker system
+FAIL	688	Sony 7.2 channel home theater
+FAIL	698	Samsung MV800 digital camera
+FAIL	701	Samsung ST77 digital camera
+FAIL	702	Samsung WB150F digital camera
+FAIL	751	Sony Walkman NWZ-B173F blue mp3
+FAIL	764	Happy Cook jumbo pot
+FAIL	769	Nokia Lumia 1020 41MP smartphone

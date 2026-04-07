@@ -1,0 +1,417 @@
+﻿@model SV22T1020613.Shop.Models.PlaceOrderViewModel
+@{
+    ViewBag.Title = "Đặt hàng";
+}
+
+<style>
+    .checkout-title {
+        font-family: 'Sora',sans-serif;
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Form card */
+    .form-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        background: #0f172a;
+        padding: 16px 24px;
+        font-family: 'Sora',sans-serif;
+        font-size: .9rem;
+        font-weight: 700;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .form-card-header i {
+            color: #f97316;
+        }
+
+    .form-card-body {
+        padding: 24px;
+    }
+
+    /* Inputs */
+    .f-label {
+        font-size: .78rem;
+        font-weight: 700;
+        color: #3a5069;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .f-input {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: .9rem;
+        font-family: 'DM Sans', sans-serif;
+        color: #0f172a;
+        outline: none;
+        transition: all .18s;
+        background: #fafbfc;
+    }
+
+        .f-input:focus {
+            border-color: #f97316;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(249,115,22,.12);
+        }
+
+        .f-input.is-invalid {
+            border-color: #ef4444;
+        }
+
+    .f-error {
+        color: #ef4444;
+        font-size: .78rem;
+        margin-top: 4px;
+    }
+
+    /* Summary */
+    .summary-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        overflow: hidden;
+        position: sticky;
+        top: 80px;
+    }
+
+    .summary-header {
+        background: #0f172a;
+        padding: 16px 20px;
+        font-family: 'Sora',sans-serif;
+        font-weight: 700;
+        color: #fff;
+        font-size: .9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .summary-header i {
+            color: #f97316;
+        }
+
+    .summary-body {
+        padding: 20px;
+    }
+
+    /* Order item */
+    .order-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+    .order-item-img {
+        width: 52px;
+        height: 52px;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #f8fafc;
+        flex-shrink: 0;
+    }
+
+    .order-item-name {
+        font-size: .84rem;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.3;
+        flex: 1;
+    }
+
+    .order-item-qty {
+        font-size: .76rem;
+        color: #94a3b8;
+    }
+
+    .order-item-price {
+        font-family: 'Sora',sans-serif;
+        font-size: .9rem;
+        font-weight: 700;
+        color: #ef4444;
+        flex-shrink: 0;
+    }
+
+    /* Total strip */
+    .total-strip {
+        background: linear-gradient(135deg, #fff7ed, #ffedd5);
+        border: 1px solid #fed7aa;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 14px;
+    }
+
+    .total-label {
+        font-size: .82rem;
+        color: #9a3412;
+        font-weight: 600;
+    }
+
+    .total-val {
+        font-family: 'Sora',sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #ea580c;
+    }
+
+    /* Buttons */
+    .btn-place {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-family: 'Sora',sans-serif;
+        font-weight: 700;
+        font-size: .95rem;
+        cursor: pointer;
+        transition: all .2s;
+        box-shadow: 0 4px 16px rgba(249,115,22,.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+        .btn-place:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(249,115,22,.45);
+        }
+
+    .btn-back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 11px;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        color: #64748b;
+        font-weight: 600;
+        font-size: .88rem;
+        text-decoration: none;
+        transition: all .15s;
+    }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+    /* Steps indicator */
+    .checkout-steps {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 28px;
+    }
+
+    .step-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: .82rem;
+        font-weight: 600;
+        color: #94a3b8;
+    }
+
+        .step-item.active {
+            color: #f97316;
+        }
+
+        .step-item.done {
+            color: #22c55e;
+        }
+
+    .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Sora',sans-serif;
+        font-size: .8rem;
+        font-weight: 800;
+        background: #f1f5f9;
+        color: #94a3b8;
+        flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+        background: #f97316;
+        color: #fff;
+    }
+
+    .step-item.done .step-num {
+        background: #22c55e;
+        color: #fff;
+    }
+
+    .step-line {
+        flex: 1;
+        height: 2px;
+        background: #e2e8f0;
+        margin: 0 10px;
+    }
+</style>
+
+<!-- Breadcrumb steps -->
+<div class="checkout-steps">
+    <div class="step-item done">
+        <div class="step-num"><i class="bi bi-check-lg" style="font-size:.7rem"></i></div>
+        Giỏ hàng
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item active">
+        <div class="step-num">2</div>
+        Thông tin giao hàng
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+        <div class="step-num">3</div>
+        Xác nhận đơn
+    </div>
+</div>
+
+<div class="row g-4 align-items-start">
+
+    <!-- LEFT: Form -->
+    <div class="col-lg-7">
+        <div class="form-card">
+            <div class="form-card-header">
+                <i class="bi bi-geo-alt-fill"></i> Thông tin giao hàng
+            </div>
+            <div class="form-card-body">
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger rounded-3 mb-4 py-2" style="font-size:.88rem">
+                        <i class="bi bi-exclamation-circle me-1"></i>
+                        @Html.ValidationSummary(true)
+                    </div>
+                }
+
+                <form method="post" asp-action="PlaceOrder" asp-controller="Order">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="f-label">Họ và tên *</label>
+                            <input asp-for="CustomerName" class="f-input" placeholder="Nguyễn Văn A" />
+                            <span asp-validation-for="CustomerName" class="f-error"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="f-label">Số điện thoại *</label>
+                            <input asp-for="Phone" class="f-input" placeholder="0912 345 678" />
+                            <span asp-validation-for="Phone" class="f-error"></span>
+                        </div>
+                        <div class="col-12">
+                            <label class="f-label">Địa chỉ giao hàng *</label>
+                            <input asp-for="DeliveryAddress" class="f-input" placeholder="Số nhà, tên đường, phường/xã..." />
+                            <span asp-validation-for="DeliveryAddress" class="f-error"></span>
+                        </div>
+                        <div class="col-12">
+                            <label class="f-label">Tỉnh / Thành phố *</label>
+                            <select asp-for="DeliveryProvince" class="f-input">
+                                <option value="">-- Chọn tỉnh/thành phố --</option>
+                                @if (ViewBag.Provinces != null)
+                                {
+                                    foreach (var p in ViewBag.Provinces)
+                                    {
+                                        <option value="@p.Value">@p.Text</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="DeliveryProvince" class="f-error"></span>
+                        </div>
+                    </div>
+
+                    <!-- Note box -->
+                    <div class="mt-4 p-3 rounded-3" style="background:#f0fdf4;border:1px solid #bbf7d0;font-size:.82rem;color:#15803d">
+                        <i class="bi bi-shield-check me-1"></i>
+                        Thông tin của bạn được bảo mật và chỉ dùng cho mục đích giao hàng.
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn-place flex-fill">
+                            <i class="bi bi-check2-circle"></i> Đặt hàng ngay
+                        </button>
+                    </div>
+                    <a href="/Cart" class="btn-back mt-2">
+                        <i class="bi bi-arrow-left"></i> Quay lại giỏ hàng
+                    </a>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Summary -->
+    <div class="col-lg-5">
+        <div class="summary-card">
+            <div class="summary-header">
+                <i class="bi bi-bag-check-fill"></i> Đơn hàng của bạn
+            </div>
+            <div class="summary-body">
+
+                @if (Model.CartItems != null && Model.CartItems.Any())
+                {
+                    foreach (var item in Model.CartItems)
+                    {
+                        <div class="order-item">
+                            <img class="order-item-img"
+                                 src="@(string.IsNullOrEmpty(item.Photo) ? "/images/products/nophoto.png" : $"/images/products/{item.Photo}")"
+                                 alt="@item.ProductName"
+                                 onerror="this.onerror=null;this.src='/images/products/nophoto.png';" />
+                            <div class="flex-fill">
+                                <div class="order-item-name">@item.ProductName</div>
+                                <div class="order-item-qty">x @item.Quantity · @item.Unit</div>
+                            </div>
+                            <div class="order-item-price">@item.TotalPrice.ToString("N0")₫</div>
+                        </div>
+                    }
+                }
+
+                <div class="total-strip mt-2">
+                    <div class="total-label">Tổng thanh toán</div>
+                    <div class="total-val">@Model.TotalPrice.ToString("N0")₫</div>
+                    <div style="font-size:.76rem;color:#9a3412;margin-top:2px">Đã bao gồm VAT • Miễn phí vận chuyển</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,4 @@
+﻿D:\MySolution\SV22T1020613\SV22T1020613.Admin\Controllers\ProductController.cs	270->0
+D:\MySolution\SV22T1020613\SV22T1020613.Admin\Views\Product\CreatePhoto.cshtml	23->0
+D:\MySolution\SV22T1020613\SV22T1020613.Admin\Views\Product\EditPhoto.cshtml	23->0
+D:\MySolution\SV22T1020613\SV22T1020613.DomainModels\SQLServer\ProductRepository.cs	1->0

@@ -1,0 +1,52 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    Layout = null;
+    var shippers = ViewBag.Shippers as List<SelectListItem> ?? new List<SelectListItem>();
+    int selectedShipperID = ViewBag.SelectedShipperID != null ? Convert.ToInt32(ViewBag.SelectedShipperID) : 0;
+}
+<div class="modal-header text-bg-info">
+    <strong class="modal-title">Chuyen giao hang</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<form method="post" action="/Order/Shipping/@ViewBag.OrderID">
+    <div class="modal-body">
+        <div class="alert alert-info d-flex align-items-center">
+            <i class="bi bi-truck me-2"></i>
+            Chon nguoi giao hang de chuyen don sang trang thai dang giao.
+        </div>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle me-2"></i>@ViewBag.ErrorMessage
+            </div>
+        }
+
+        <div class="mb-2">
+            <label class="form-label">Nguoi giao hang</label>
+            <select class="form-select" name="shipperId">
+                @foreach (var item in shippers)
+                {
+                    if (item.Value == selectedShipperID.ToString())
+                    {
+                        <option value="@item.Value" selected>@item.Text</option>
+                    }
+                    else
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-bicycle"></i> Xac nhan giao hang
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Dong
+        </button>
+    </div>
+</form>

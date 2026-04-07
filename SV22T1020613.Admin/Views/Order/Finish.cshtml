@@ -1,0 +1,25 @@
+﻿@{
+    Layout = null;
+}
+<div class="modal-header text-bg-success">
+    <strong class="modal-title">Hoan tat don hang</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<form method="post" action="/Order/Finish/@ViewBag.OrderID">
+    <div class="modal-body">
+        <div class="alert alert-success d-flex align-items-center">
+            <i class="bi bi-check-circle me-2"></i>
+            Xac nhan don hang da giao thanh cong cho khach va chuyen sang trang thai hoan tat.
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check"></i> Hoan tat
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Dong
+        </button>
+    </div>
+</form>

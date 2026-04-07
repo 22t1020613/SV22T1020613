@@ -1,0 +1,403 @@
+@using SV22T1020613.Models.Partner
+@model Customer
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    bool isEditing = ViewBag.IsEditing == true;
+    var readOnly = isEditing ? null : "readonly";
+}
+
+<style>
+    .profile-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+    }
+
+    /* Sidebar nav */
+    .profile-nav {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .profile-nav-user {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 24px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .profile-avatar-big {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Sora',sans-serif;
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #fff;
+        flex-shrink: 0;
+        border: 3px solid rgba(255,255,255,.2);
+    }
+
+    .profile-name {
+        font-family: 'Sora',sans-serif;
+        font-weight: 700;
+        color: #fff;
+        font-size: .95rem;
+    }
+
+    .profile-email {
+        color: rgba(255,255,255,.5);
+        font-size: .78rem;
+        margin-top: 2px;
+    }
+
+    .profile-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 20px;
+        color: #64748b;
+        text-decoration: none;
+        font-size: .87rem;
+        font-weight: 600;
+        transition: all .15s;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+        .profile-nav-link:last-child {
+            border-bottom: none;
+        }
+
+        .profile-nav-link:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .profile-nav-link.active {
+            background: #fff7ed;
+            color: #f97316;
+        }
+
+        .profile-nav-link i {
+            font-size: 1rem;
+            width: 18px;
+        }
+
+    /* Form card */
+    .profile-form-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .profile-form-header {
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .profile-form-title {
+        font-family: 'Sora',sans-serif;
+        font-size: .95rem;
+        font-weight: 700;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .profile-form-title i {
+            color: #f97316;
+        }
+
+    .profile-form-body {
+        padding: 24px;
+    }
+
+    /* Inputs */
+    .f-label {
+        font-size: .75rem;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .f-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: .9rem;
+        font-family: 'DM Sans',sans-serif;
+        color: #0f172a;
+        outline: none;
+        transition: all .18s;
+        background: #fafbfc;
+    }
+
+        .f-input:focus {
+            border-color: #f97316;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(249,115,22,.1);
+        }
+
+        .f-input[readonly] {
+            background: #f8fafc;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .f-input.is-invalid {
+            border-color: #ef4444;
+        }
+
+    .f-error {
+        color: #ef4444;
+        font-size: .78rem;
+        margin-top: 4px;
+    }
+
+    /* Readonly badge */
+    .readonly-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #f1f5f9;
+        color: #94a3b8;
+        font-size: .72rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 6px;
+        margin-left: 6px;
+        text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .btn-save {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 22px;
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-family: 'Sora',sans-serif;
+        font-weight: 700;
+        font-size: .87rem;
+        cursor: pointer;
+        transition: all .18s;
+        box-shadow: 0 3px 12px rgba(249,115,22,.3);
+    }
+
+        .btn-save:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(249,115,22,.4);
+        }
+
+    .btn-edit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 18px;
+        background: #f97316;
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 700;
+        font-size: .85rem;
+        text-decoration: none;
+        transition: all .15s;
+    }
+
+        .btn-edit:hover {
+            background: #ea580c;
+            color: #fff;
+        }
+
+    .btn-cancel-edit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 18px;
+        background: #fff5f5;
+        border: 1.5px solid #fecaca;
+        border-radius: 10px;
+        color: #ef4444;
+        font-weight: 700;
+        font-size: .85rem;
+        text-decoration: none;
+        transition: all .15s;
+    }
+
+        .btn-cancel-edit:hover {
+            background: #ef4444;
+            color: #fff;
+            border-color: #ef4444;
+        }
+
+    .btn-outline-gray {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 18px;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        color: #64748b;
+        font-weight: 700;
+        font-size: .85rem;
+        text-decoration: none;
+        transition: all .15s;
+    }
+
+        .btn-outline-gray:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+</style>
+
+<div class="profile-wrap">
+
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-3 rounded-3" style="font-size:.88rem;border:none;background:#f0fdf4;color:#15803d">
+            <i class="bi bi-check-circle-fill me-1"></i> @ViewBag.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    
+
+    <div class="row g-3 align-items-start">
+
+        <!-- Sidebar nav -->
+        <div class="col-md-3">
+            <div class="profile-nav">
+                <div class="profile-nav-user">
+                    <div class="profile-avatar-big">@(Model.CustomerName?.Length > 0 ? Model.CustomerName[0].ToString().ToUpper() : "U")</div>
+                    <div>
+                        <div class="profile-name">@Model.CustomerName</div>
+                        <div class="profile-email">@Model.Email</div>
+                    </div>
+                </div>
+                <a asp-action="Index" class="profile-nav-link active">
+                    <i class="bi bi-person"></i> Thông tin cá nhân
+                </a>
+                <a asp-action="ChangePassword" asp-controller="Profile" class="profile-nav-link">
+                    <i class="bi bi-key"></i> Đổi mật khẩu
+                </a>
+                <a asp-controller="Order" asp-action="History" class="profile-nav-link">
+                    <i class="bi bi-clock-history"></i> Lịch sử đơn hàng
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="profile-nav-link">
+                    <i class="bi bi-house"></i> Trang chủ
+                </a>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="col-md-9">
+            <div class="profile-form-card">
+                <div class="profile-form-header">
+                    <div class="profile-form-title">
+                        <i class="bi bi-person-badge"></i>
+                        Thông tin cá nhân
+                        @if (!isEditing)
+                        {
+                            <span class="readonly-badge"><i class="bi bi-lock" style="font-size:.65rem"></i>Chỉ xem</span>
+                        }
+                    </div>
+                    @if (!isEditing)
+                    {
+                        <a asp-action="Index" asp-route-edit="true" class="btn-edit">
+                            <i class="bi bi-pencil"></i> Chỉnh sửa
+                        </a>
+                    }
+                </div>
+
+                <div class="profile-form-body">
+                    <form method="post" asp-action="SaveProfile" asp-controller="Profile" id="profileForm">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="f-error"></div>
+                        <input type="hidden" asp-for="CustomerID" />
+                        <input type="hidden" asp-for="IsLocked" />
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="f-label">Họ và tên</label>
+                                <input asp-for="CustomerName" class="f-input" readonly="@readOnly" placeholder="Chưa cập nhật" />
+                                <span asp-validation-for="CustomerName" class="f-error"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="f-label">Tên giao dịch</label>
+                                <input asp-for="ContactName" class="f-input" readonly="@readOnly" placeholder="Chưa cập nhật" />
+                            </div>
+                            <div class="col-12">
+                                <label class="f-label">Email</label>
+                                <input asp-for="Email" type="email" class="f-input" readonly="@readOnly" />
+                                <span asp-validation-for="Email" class="f-error"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="f-label">Số điện thoại</label>
+                                <input asp-for="Phone" class="f-input" readonly="@readOnly" placeholder="Chưa cập nhật" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="f-label">Tỉnh / Thành phố</label>
+                                @if (isEditing)
+                                {
+                                    <select asp-for="Province" asp-items="ViewBag.Provinces" class="f-input">
+                                        <option value="">-- Chọn tỉnh/thành --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <input value="@Model.Province" class="f-input" readonly />
+                                    <input type="hidden" asp-for="Province" />
+                                }
+                            </div>
+                            <div class="col-12">
+                                <label class="f-label">Địa chỉ</label>
+                                <input asp-for="Address" class="f-input" readonly="@readOnly" placeholder="Chưa cập nhật" />
+                            </div>
+                        </div>
+
+                        @if (isEditing)
+                        {
+                            <div class="d-flex gap-2 flex-wrap mt-4">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-check2"></i> Lưu thay đổi
+                                </button>
+                                <a asp-action="Index" class="btn-cancel-edit">
+                                    <i class="bi bi-x"></i> Hủy bỏ
+                                </a>
+                            </div>
+                        }
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

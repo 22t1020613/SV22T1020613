@@ -1,0 +1,609 @@
+@model SV22T1020613.Shop.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Đăng ký";
+    Layout = "_LoginLayout";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+    :root {
+        --ink: #0d0d0d;
+        --ink-soft: #3a3a3a;
+        --ink-muted: #888;
+        --gold: #b89d6a;
+        --gold-light: #d4bc8e;
+        --cream: #faf8f4;
+        --border: rgba(184,157,106,0.18);
+        --danger: #c0392b;
+        --shadow-lg: 0 24px 80px rgba(0,0,0,0.13);
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 15px;
+        color: var(--ink);
+        overflow-x: hidden;
+        position: relative;
+    }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 15% 10%, rgba(184,157,106,0.10) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 90% 85%, rgba(184,157,106,0.08) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,157,106,0.05) 79px, rgba(184,157,106,0.05) 80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+    .login-orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 0;
+        animation: orb-drift 14s ease-in-out infinite alternate;
+    }
+
+    .login-orb-1 {
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(circle, rgba(184,157,106,0.12) 0%, transparent 70%);
+        top: -120px;
+        left: -100px;
+    }
+
+    .login-orb-2 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(184,157,106,0.09) 0%, transparent 70%);
+        bottom: -100px;
+        right: -80px;
+        animation-duration: 18s;
+        animation-delay: -6s;
+    }
+    @@keyframes orb-drift {
+        0%
+
+    {
+        transform: translate(0,0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px,20px) scale(1.05);
+    }
+
+    }
+
+    .login-wrapper {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 460px;
+        padding: 20px;
+        animation: card-rise 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @@keyframes card-rise {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .login-card {
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(24px) saturate(1.4);
+        -webkit-backdrop-filter: blur(24px) saturate(1.4);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 44px 44px 40px;
+        box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.9);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, var(--gold-light) 30%, var(--gold) 50%, var(--gold-light) 70%, transparent 100%);
+            border-radius: 20px 20px 0 0;
+        }
+
+    /* BRAND */
+    .login-brand {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .login-brand-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        border-radius: 14px;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 20px rgba(184,157,106,0.35);
+    }
+
+        .login-brand-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .login-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 26px;
+        font-weight: 500;
+        letter-spacing: -0.3px;
+        color: var(--ink);
+        margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+        font-size: 13.5px;
+        color: var(--ink-muted);
+        font-weight: 300;
+    }
+
+    /* ALERT */
+    .login-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        margin-bottom: 20px;
+        line-height: 1.5;
+        animation: alert-in 0.3s ease both;
+    }
+    @@keyframes alert-in {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .login-alert.danger {
+        background: rgba(192,57,43,0.06);
+        border: 1px solid rgba(192,57,43,0.15);
+        color: var(--danger);
+    }
+
+    .login-alert i {
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .login-alert ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    /* FORM ROW (2 col) */
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        margin-bottom: 7px;
+        letter-spacing: 0.2px;
+    }
+
+    .input-wrap {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gold);
+        font-size: 15px;
+        pointer-events: none;
+    }
+
+    .form-input {
+        width: 100%;
+        height: 46px;
+        padding: 0 44px 0 42px;
+        background: var(--cream);
+        border: 1.5px solid rgba(184,157,106,0.22);
+        border-radius: 11px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14.5px;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.25s, box-shadow 0.25s, background 0.2s;
+        appearance: none;
+    }
+
+        .form-input::placeholder {
+            color: #bbb;
+            font-weight: 300;
+        }
+
+        .form-input:focus {
+            border-color: var(--gold);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(184,157,106,0.10);
+        }
+
+        .form-input.no-right-pad {
+            padding-right: 14px;
+        }
+
+    .eye-btn {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        padding: 4px 6px;
+        cursor: pointer;
+        color: var(--ink-muted);
+        font-size: 15px;
+        border-radius: 6px;
+        transition: color 0.2s, background 0.2s;
+    }
+
+        .eye-btn:hover {
+            color: var(--gold);
+            background: rgba(184,157,106,0.10);
+        }
+
+    .field-error {
+        display: block;
+        font-size: 12px;
+        color: var(--danger);
+        margin-top: 5px;
+        padding-left: 2px;
+    }
+
+    /* PASSWORD STRENGTH */
+    .pwd-strength {
+        margin-top: 7px;
+    }
+
+    .strength-bar {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+
+    .strength-seg {
+        flex: 1;
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(184,157,106,0.15);
+        transition: background 0.3s;
+    }
+
+    .strength-label {
+        font-size: 11.5px;
+        color: var(--ink-muted);
+    }
+
+    /* BUTTON */
+    .btn-login {
+        width: 100%;
+        height: 48px;
+        background: linear-gradient(135deg, var(--ink) 0%, #2a2a2a 100%);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.18s, box-shadow 0.18s;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 6px;
+    }
+
+        .btn-login::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(184,157,106,0.15));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+        }
+
+            .btn-login:hover::after {
+                opacity: 1;
+            }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-login .shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+    @@keyframes shimmer {
+        0%
+
+    {
+        left: -100%;
+    }
+
+    60%, 100% {
+        left: 160%;
+    }
+
+    }
+
+    /* DIVIDER */
+    .login-divider {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 24px 0 18px;
+    }
+
+        .login-divider::before, .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+
+        .login-divider span {
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+    .login-bottom {
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--ink-muted);
+    }
+
+        .login-bottom a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+            transition: color 0.2s;
+        }
+
+            .login-bottom a:hover {
+                color: var(--ink);
+            }
+
+    @@media (max-width: 480px) {
+        .login-card {
+            padding: 36px 22px 30px;
+        }
+
+        .login-title {
+            font-size: 22px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+</style>
+
+<div class="login-orb login-orb-1"></div>
+<div class="login-orb login-orb-2"></div>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <div class="login-brand">
+            <div class="login-brand-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+            </div>
+            <h1 class="login-title">Tạo tài khoản mới</h1>
+            <p class="login-subtitle">Tham gia để nhận ưu đãi độc quyền</p>
+        </div>
+
+        @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+        {
+            <div class="login-alert danger">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div>@Html.ValidationSummary(false, "", new { @class = "mb-0" })</div>
+            </div>
+        }
+
+        <form method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label class="form-label">Họ và tên</label>
+                <div class="input-wrap">
+                    <input asp-for="FullName" class="form-input" placeholder="Nguyễn Văn A" autocomplete="name" />
+                    <i class="bi bi-person input-icon"></i>
+                </div>
+                <span asp-validation-for="FullName" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <div class="input-wrap">
+                    <input asp-for="Email" class="form-input" placeholder="ten@email.com" autocomplete="email" />
+                    <i class="bi bi-envelope input-icon"></i>
+                </div>
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Mật khẩu</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-lock input-icon"></i>
+                        <input asp-for="Password" type="password" id="pwd1" class="form-input" placeholder="••••••••" autocomplete="new-password" oninput="checkStrength(this.value)" />
+                        <button class="eye-btn" type="button" onclick="togglePwd('pwd1','ei1')" tabindex="-1">
+                            <i class="bi bi-eye" id="ei1"></i>
+                        </button>
+                    </div>
+                    <div class="pwd-strength" id="strengthWrap" style="display:none">
+                        <div class="strength-bar">
+                            <div class="strength-seg" id="s1"></div>
+                            <div class="strength-seg" id="s2"></div>
+                            <div class="strength-seg" id="s3"></div>
+                            <div class="strength-seg" id="s4"></div>
+                        </div>
+                        <span class="strength-label" id="strengthLabel"></span>
+                    </div>
+                    <span asp-validation-for="Password" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Xác nhận mật khẩu</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-lock input-icon"></i>
+                        <input asp-for="ConfirmPassword" type="password" id="pwd2" class="form-input" placeholder="••••••••" autocomplete="new-password" />
+                        <button class="eye-btn" type="button" onclick="togglePwd('pwd2','ei2')" tabindex="-1">
+                            <i class="bi bi-eye" id="ei2"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">
+                <span class="shimmer"></span>
+                <i class="bi bi-person-check"></i>
+                <span>Đăng ký</span>
+            </button>
+        </form>
+
+        <div class="login-divider"><span>hoặc</span></div>
+
+        <div class="login-bottom">
+            Đã có tài khoản?
+            <a asp-action="Login">Đăng nhập ngay</a>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePwd(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        }
+
+        function checkStrength(val) {
+            const wrap = document.getElementById('strengthWrap');
+            const label = document.getElementById('strengthLabel');
+            const segs = [document.getElementById('s1'), document.getElementById('s2'),
+                          document.getElementById('s3'), document.getElementById('s4')];
+            const colors = ['#c0392b', '#e67e22', '#b89d6a', '#1a7a4a'];
+            const labels = ['Yếu', 'Trung bình', 'Khá tốt', 'Mạnh'];
+
+            if (!val) { wrap.style.display = 'none'; return; }
+            wrap.style.display = 'block';
+
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (val.length >= 10) score++;
+            if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            segs.forEach((s, i) => {
+                s.style.background = i <= score - 1 ? colors[score - 1] : 'rgba(184,157,106,0.15)';
+            });
+            label.textContent = labels[score - 1] || '';
+            label.style.color = colors[score - 1] || 'var(--ink-muted)';
+        }
+    </script>
+}
